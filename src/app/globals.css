@@ -1,26 +1,39 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-tippay-white: #FBFBFB;
+  --color-tippay-blue: #0F4C81;
+  --color-tippay-navy: #0B3A64;
+  --color-tippay-gold: #F7E7CE;
+  --color-tippay-gold-dark: #CBA55D;
+  --color-t-card: #FFFFFF;
+  --font-sans: var(--font-inter), sans-serif;
+  --font-mono: monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    background-color: var(--color-tippay-white);
+    color: var(--color-tippay-navy);
+    -webkit-font-smoothing: antialiased;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .bento-card {
+    background-color: var(--color-t-card);
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    box-shadow: 0 4px 20px rgba(15, 76, 129, 0.05);
+    border: 1px solid rgba(15, 76, 129, 0.08); /* slight blue tint border */
+    transition: all 0.3s ease;
+  }
+  .bento-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(15, 76, 129, 0.12);
+  }
+  .tap-effect:active {
+    transform: scale(0.96);
+    transition: transform 0.1s ease;
+  }
 }

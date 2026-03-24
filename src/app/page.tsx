@@ -1,64 +1,55 @@
-import Image from "next/image";
+import Link from 'next/link';
+import { Wallet, Zap } from 'lucide-react';
 
-export default function Home() {
+export default function LandingPage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="flex-1 flex flex-col bg-tippay-white">
+      <header className="px-6 py-4 flex justify-between items-center bg-t-card shadow-sm sticky top-0 z-10 border-b border-tippay-blue/5">
+        <h1 className="text-2xl font-black text-tippay-blue tracking-tight">Tippay</h1>
+        <Link href="/login" className="text-tippay-blue font-semibold tap-effect px-4 py-2 hover:bg-tippay-white rounded-full transition-colors border border-transparent hover:border-tippay-blue/20">
+          Sign In
+        </Link>
+      </header>
+      
+      <main className="flex-1 px-4 py-12 max-w-lg mx-auto w-full">
+        <section className="text-center mb-16 mt-4">
+          <div className="inline-flex items-center justify-center p-5 bg-tippay-gold text-tippay-navy rounded-3xl mb-8 shadow-inner">
+            <Zap className="w-10 h-10" />
+          </div>
+          <h2 className="text-5xl font-black text-tippay-navy mb-6 tracking-tight leading-tight">
+            Tap.<br/>Appreciate.<br/>Reward.
+          </h2>
+          <p className="text-lg text-tippay-blue/80 mb-10 pb-2 font-medium">
+            The frictionless way to tip service workers instantly. No cash, no awkward moments.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+          <div className="flex justify-center">
+            <Link href="/login" className="w-full max-w-xs py-4 px-6 bg-tippay-blue text-white rounded-2xl font-black text-lg tap-effect flex justify-center items-center hover:bg-tippay-navy transition-all">
+              Get Started
+            </Link>
+          </div>
+        </section>
+
+        <section className="space-y-5">
+          <div className="bento-card flex items-center gap-5 p-5">
+            <div className="p-4 bg-tippay-gold/30 text-tippay-gold-dark rounded-2xl">
+              <Zap className="w-7 h-7" />
+            </div>
+            <div>
+              <h3 className="font-extrabold text-tippay-navy text-lg">Instant Tipping</h3>
+              <p className="text-tippay-blue/70 text-sm mt-1 font-medium">Just tap your phone and done.</p>
+            </div>
+          </div>
+          
+          <div className="bento-card flex items-center gap-5 p-5">
+            <div className="p-4 bg-tippay-blue/10 text-tippay-blue rounded-2xl border border-tippay-blue/20">
+              <Wallet className="w-7 h-7" />
+            </div>
+            <div>
+              <h3 className="font-extrabold text-tippay-navy text-lg">Wallet Powered</h3>
+              <p className="text-tippay-blue/70 text-sm mt-1 font-medium">Load once, tip everywhere securely.</p>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
   );
